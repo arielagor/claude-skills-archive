@@ -15,7 +15,7 @@ Album runs add `workspaces-create,workspaces-update-clips,playlists-create,playl
 
 ## 0. Money rules (never skip)
 
-- `account-usage` first (free). Say the balance and which `model` label you will send.
+- `account-usage` first (free). Say the balance and which `model` label you will send. Gate on what it returns: send a `model` only if it is in `allowed_models`; send `controls`, `negative_style` and `vocal_gender` only if `features` has `controls.advanced`; covers/extends/mashups/stems/voices only if their feature (`generate.cover`, `generate.extend`, `generate.mashup`, `generate.stems`, `voices`) is listed. Drop what isn't granted and say so in one line. (The Pro plan seen on 2026-11-28 was set to cancel 2026-11-30, so this can change.)
 - Every create/cover/extend/mashup call = **2 takes, ~10 credits**. A single song: say "10 credits" and go. An album or more than 3 calls: show the plan with a total credit estimate and get one yes for the batch, then run it without asking per track.
 - `max_mode` ONLY when Ariel says "Max Mode" by name, only on the songs he names.
 - Downloads spend separate download credits: call `audio-download` without `confirm`, and on `requires_credit` ask Ariel before re-calling with `confirm: true`. Never download unasked; link the `song_url` instead.
@@ -34,7 +34,7 @@ If he names a real artist, translate it into descriptors (era, instruments, voca
 
 Order matters, earliest words weigh most:
 1. Primary genre + subgenre (+ era)
-2. Tempo/energy, with BPM and key as text when they matter ("92 BPM, D minor")
+2. Tempo/energy, with BPM and key as text when they matter ("92 BPM, D minor"). Community guides say exact BPM is not reliably obeyed; treat it as a hint and check with `audio-analysis` (house call, not sourced)
 3. Two to four signature instruments, named specifically (gear and playing technique beat generic words: "nylon-string rasgueado", "sliding 808", "Rhodes through tape wobble")
 4. Vocal: gender, register, texture, delivery ("low raspy male baritone, half-spoken verses, stacked harmonies on the hook")
 5. Production and space ("dry up-front vocal, saturated plate reverb on the chorus, tape saturation")
@@ -53,11 +53,11 @@ Structure with bracket tags, one per line, exactly spelled (a typo gets sung):
 - 4 lines per section (8 for long verses or rap), ~6-10 syllables per sung line, matching lines within 1-2 syllables. Rap can run denser.
 - `(parentheses)` = backing vocals/ad-libs, CAPS = intensity, hyphen-stretching = held notes ("a-wa-a-ay"). Fix a mispronunciation by respelling phonetically.
 - One central image or metaphor per song, carried through. Concrete nouns and verbs; a specific place, object or moment per verse.
-- Ban the AI-lyric clichés unless Ariel asks for them: neon, echoes, shadows dance, tapestry, symphony, whispers in the night, fire in my soul, rise above, broken chains, "we are the ones", heart of gold, journey, destiny, ethereal anything. Read the draft aloud in your head; cut any line that could sit in any other song.
+- (House rule, not from Suno docs) Ban the AI-lyric clichés unless Ariel asks for them: neon, echoes, shadows dance, tapestry, symphony, whispers in the night, fire in my soul, rise above, broken chains, "we are the ones", heart of gold, journey, destiny, ethereal anything. Read the draft aloud in your head; cut any line that could sit in any other song.
 - Use hyphens, not em dashes.
 - Song length follows lyric length. ~3 min ≈ 2 verses + 3 choruses + bridge. For a hard length, set `duration` (15-360 s); leave `duration_strict` false unless a hard cap matters, because strict truncates with no outro.
 
-Simple mode (`description` only, max 3000) when Ariel just gives an idea and wants Suno to write: describe genre, mood, vocal, subject and structure in plain language. It takes no `style`, `lyrics` or `negative_style`. Prefer custom mode whenever you wrote the words or need control; all 647 non-upload songs in his library use custom mode.
+Simple mode (`description` only, max 3000) when Ariel just gives an idea and wants Suno to write: describe genre, mood, vocal, subject and structure in plain language. It takes no `style`, `lyrics` or `negative_style`. Prefer custom mode whenever you wrote the words or need control (Ariel's library is almost entirely custom-mode songs with his own style text).
 
 ## 4. Model and sliders
 
@@ -69,7 +69,7 @@ Simple mode (`description` only, max 3000) when Ariel just gives an idea and wan
 | Album consistency | same model on every track | identical `controls` on every track, `variety` 0 |
 
 - `variety` 0 keeps the style tags as written (official): use it whenever the wording matters or across an album.
-- `audio_influence` is only valid with a `voice_id` on audio-create (400 otherwise); with a voice start ~0.6-0.7.
+- `audio_influence` is only valid with a `voice_id` on audio-create (400 otherwise); with a voice start ~0.6-0.7 (house guess; no documented range).
 - `vocal_gender` (`male`|`female`) when no voice is set and gender matters.
 - Ariel's own settings cluster at weirdness 0.4-0.7 and style influence 0.6-0.75: a good default starting point.
 - Change one slider at a time between retries, and note what changed.
