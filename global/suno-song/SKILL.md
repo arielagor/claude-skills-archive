@@ -15,7 +15,7 @@ Album runs add `workspaces-create,workspaces-update-clips,playlists-create,playl
 
 ## 0. Money rules (never skip)
 
-- `account-usage` first (free). Say the balance and which `model` label you will send. Gate on what it returns: send a `model` only if it is in `allowed_models`; send `controls`, `negative_style` and `vocal_gender` only if `features` has `controls.advanced`; covers/extends/mashups/stems/voices only if their feature (`generate.cover`, `generate.extend`, `generate.mashup`, `generate.stems`, `voices`) is listed. Drop what isn't granted and say so in one line. (The Pro plan seen on 2026-11-28 was set to cancel 2026-11-30, so this can change.)
+- `account-usage` first (free). Say the balance and which `model` label you will send. Gate on what it returns: send a `model` only if it is in `allowed_models`; send `controls`, `negative_style` and `vocal_gender` only if `features` has `controls.advanced`; covers/extends/mashups/stems/voices only if their feature (`generate.cover`, `generate.extend`, `generate.mashup`, `generate.stems`, `voices`) is listed. Drop what isn't granted and say so in one line. (The Pro plan seen on 2026-11-28 was set to cancel 2026-11-30, so this can change.) For anything headed to stores, record the plan you saw: commercial rights follow the plan at creation time. Downloads are capped per month (reported 2026-09: Pro 20, Premier 60), so count them into an album budget.
 - Every create/cover/extend/mashup call = **2 takes, ~10 credits**. A single song: say "10 credits" and go. An album or more than 3 calls: show the plan with a total credit estimate and get one yes for the batch, then run it without asking per track.
 - `max_mode` ONLY when Ariel says "Max Mode" by name, only on the songs he names.
 - Downloads spend separate download credits: call `audio-download` without `confirm`, and on `requires_credit` ask Ariel before re-calling with `confirm: true`. Never download unasked; link the `song_url` instead.
@@ -102,6 +102,7 @@ Simple mode (`description` only, max 3000) when Ariel just gives an idea and wan
 6. **Organize**: `workspaces-create` (album name) and pass `workspace_id` on every create; `playlists-create` (album name, private) and `playlists-add-clips` with the keepers IN TRACK ORDER (adds append, so add in order, one call). Verify with `playlists-list-clips`.
 7. **Sequence check**: from `audio-analysis`, confirm key/tempo flow and that each track's first and last 15 s hand off cleanly; the closer must end on `[End]`, not fade mid-line. Refit any track that breaks the arc.
 8. **Deliver**: playlist + workspace names, one line per track (title, role, BPM/key, keeper url, credits spent), total credits used vs balance left. Offer (don't run) WAV downloads and stems with their costs.
+9. **Releasing it?** Everything after generation (lyrics alignment for metadata, mastering, cover art, release.json, risk audit, Amuse, Spotify Canvas, socials, revenue readouts) is the `album-release` skill. When the album is meant for stores, it called this skill for stage 2 and takes back over here.
 
 ## 8. Run log (always)
 
