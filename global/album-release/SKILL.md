@@ -11,7 +11,7 @@ Companion files (read the one a stage names):
 - `references/market-2026-12.md` holds the market evidence and platform rules (stage 0).
 - `references/gotchas.md` lists every lesson from three releases. Read it once per album before stage 2.
 - `references/release-json-schema.md`, `references/amuse.md`, `references/s4a-canvas.md`.
-- `scripts/master.py` (stage 4), `scripts/beatlock.py` (stage 10), and `scripts/templates/canvas-posters.mjs` and `veo-canvas.mjs` (stage 10, copy and edit per album).
+- `scripts/bpm.py` (stage 3), `scripts/master.py` (stage 4), `scripts/validate_release.py` (stage 6), `scripts/beatlock.py` (stage 10), and `scripts/templates/canvas-posters.mjs` and `veo-canvas.mjs` (stage 10, copy and edit per album).
 
 Working folders: the release root is `C:\Users\ariel\iCloudDrive\<ARTIST>\<Album>_release\` with `artwork/ audio_wav/ audio_mp3/ metadata/ spotify_canvas/`. The run log goes in `C:\Users\ariel\Music\suno\<date>-<slug>\run.md`. The socials repo is `C:\Users\ariel\.claude\projects\b1tr0t-social`.
 
@@ -48,7 +48,7 @@ Standing rules:
 
 ## 3. Listen, measure, align
 For each keeper:
-- Run `audio-analysis`. Get BPM from a consensus of a comb filter, beat-line fit and autocorrelation, and fold 2x/3:2 errors.
+- Run `audio-analysis` and save the dump. Then get BPM with `python scripts/bpm.py <run_dir>/bpm.json <wav>=<id> ... [--suno <id>=<dump.json>]`, a consensus of comb filter, long-lag autocorrelation and beat-line fit. Where it lists `alternatives` (2x, 3:2), listen and choose. Example: Bestiary 04 was read as 87 or 174, and 116 was chosen.
 - Run `audio-lyrics-alignment`, then build the lyrics file **from what was sung**.
 - Diff it against the written lyrics and fix any mismatch.
 - Check the duration matches the keeper.
@@ -69,8 +69,8 @@ For each keeper:
 
 ## 6. Metadata
 - Fill `metadata/release.json` per `references/release-json-schema.md`. Durations are measured, not typed. `ai_disclosure` states the verified Suno plan.
-- Run the validation in the schema doc.
-- **Gate:** validation passes with no errors.
+- Run `python scripts/validate_release.py <release_dir>`. It checks paths, measured durations, lyrics opening lines, track count and brand marks. Missing `hook_clip`, `social_ok` and `bpm` are warnings only (older albums lack them), but a new album fills them.
+- **Gate:** the validator exits 0.
 
 ## 7. Risk audit (Ariel gate)
 - Write `RISK_REPORT.md` covering:
@@ -102,7 +102,7 @@ For each keeper:
 - Build one 60 s vertical film per `social_ok` track around its hook, using the b1tr0t-social film stages (`README.md`: select > analyze > concept > scaffold > render > verify > caption > package). Stock goes to `_social/stock/<album>/<NN-slug>/film.mp4` plus `meta.json`.
 - Mark the album live in `config/tracks.json`. `\B1TR0T\DailyFilm` then schedules one film a day 3-5 days ahead: Buffer for TikTok, IG Reels and FB Reels (isAiGenerated true), Postiz for YouTube Shorts.
 - Add a **YouTube full-album long-form video** with a still or slow visual and chapters per track. YouTube is where AI music earns most. Set the synthetic-content disclosure.
-- For a new alias with its own accounts: add its channels to Buffer and Postiz before handing it to DailyFilm. Never use shareNow or addToQueue on live channels.
+- For a new alias with its own accounts: DailyFilm cannot post for it yet. The Buffer channels are hardcoded in `stages/lib/buffer.mjs` (`CHANNELS`, used at `stages/daily.mjs:102`), and live albums come from `config/tracks.json` with no artist field. First add a per-artist channel map (artist field in tracks.json, `CHANNELS` keyed by artist), connect the alias's accounts in Buffer and Postiz, and land that as a PR. Never use shareNow or addToQueue on live channels.
 - **Gate:** Buffer read-back shows the first week scheduled with assets ready, and the long-form video is uploaded (private until Ariel sets it public, if the classifier blocks public).
 
 ## 12. Measure and double down
@@ -112,7 +112,7 @@ For each keeper:
   - YouTube views and watch time
   - Amuse earnings, once reported
 - Name the top track and top clip. Recommend the next move: more clips of the winner, a follow-up single or EP in that style, or dropping the lane.
-- Arm a commitment for each readout: `node ~/.claude/scripts/commitments.mjs add ...`.
+- Arm a commitment for each readout: `node ~/.claude/scripts/commitments.mjs add "<Album> day-7 readout: ..." --waiting "<what it waits on>" --due YYYY-MM-DD --project <release or repo dir>`.
 - **Gate:** the day-28 readout, plus a recommendation to Ariel.
 
 ## 13. Close out
