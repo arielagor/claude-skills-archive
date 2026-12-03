@@ -64,9 +64,10 @@ For each keeper:
 ## 5. Artwork
 - Album cover: 3000x3000 JPG plus one square cover per track, in one visual identity.
 - **Cover text: artist name and album title only, or none.** No seals, taglines, URLs or real brand marks. Amuse rejected Bestiary for exactly this.
-- Make 3-4 genuinely different cover directions and show them side by side. Ariel picks one.
+- **No paid options unless Ariel asks for them (2026-12-03).** Make one image per cover with a carefully crafted prompt and show it. He asks for changes himself. Regenerate only unusable output, such as stray text or broken figures. The same rule covers Veo, Suno takes and agent runs.
+- **Track covers are fresh generations, one idea per song.** Each starts from the lyric's most specific image and has its own composition, palette and style reference. The set is unified by the medium (for example, a hand-made 1960s sleeve look) and one recurring motif, never by repeating the album cover's scene. Moth Torch v1 edited the album cover for every track, and all 10 came out the same room ("very boring and all basically the same").
 - Check the result against `~/.claude/DESIGN-TELLS.md`.
-- Tools: gpt-image-2 (OpenAI, aagor@me.com org) or Gemini image on Vertex (mvat-focus-prod). Adult-content rule is in gotchas.
+- Tools: the newest OpenAI image model on the key (check `/v1/models`; gpt-image-2.6 as of 2026-12, and no gpt-image-3 on the API yet) or Gemini image on Vertex (mvat-focus-prod). The adult-content rule is in gotchas.
 - **Gate:** `artwork/00_Album_Cover_3000x3000.jpg` and `NN_<slug>_3000x3000.jpg`. Verify with ffprobe that each is 3000x3000.
 
 ## 6. Metadata
