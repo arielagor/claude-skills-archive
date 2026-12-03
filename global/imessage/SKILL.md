@@ -1,9 +1,11 @@
 ---
 name: imessage
-description: "Texting loop: Ariel's live console to the personal autopilot that answers his iMessages, SMS and WhatsApp (keepclose \\KeepClose\\PersonalAutopilot; WhatsApp through the official Mac app since the 2026-11-29 cutover), plus LinkedIn replies in Chrome with per-send approval. Self-rotating: heartbeat + \\Personal\\iMessageLoop watchdog. Each tick checks the autopilot's health and new decisions; in between, Ariel talks to it (via Remote Control) to ask what went out, send a text, release drafts, pause someone, add a standing note, or switch the autopilot off. Use for /imessage, /whatsapp, /imessage status, /imessage stop."
+description: "Texting loop: Ariel's live console to the personal autopilot that answers his iMessages, SMS and WhatsApp (keepclose \\KeepClose\\PersonalAutopilot; WhatsApp through the official Mac app since the 2026-11-29 cutover), plus LinkedIn replies in Chrome with per-send approval, plus the LinkedIn business tablet slots (odd hours :34; merged from the old keepclose-business session 2026-12-02, so this is the ONE messaging session). Self-rotating: heartbeat + \\Personal\\iMessageLoop watchdog. Each tick checks the autopilot's health and new decisions; in between, Ariel talks to it (via Remote Control) to ask what went out, send a text, release drafts, pause someone, add a standing note, or switch the autopilot off. Use for /imessage, /whatsapp, /imessage status, /imessage stop."
 ---
 
-# /imessage: texting loop (iMessage, SMS, WhatsApp, LinkedIn replies)
+# /imessage: texting loop (iMessage, SMS, WhatsApp, LinkedIn replies, LinkedIn business slots)
+
+**One session for all messaging (Ariel 2026-12-02: "imessage and linkedin loop and whatsapp loop should all be combined into a single session").** Never open a separate LinkedIn or WhatsApp loop session. The LinkedIn business tablet slot (step 13) runs here on its own cron.
 
 The autopilot does the replying. It is keepclose's `\KeepClose\PersonalAutopilot` task (every minute, two passes), reading the Mac's chat.db through the bridge and sending in Ariel's voice. It already texts Ariel its own alerts: holds, emergencies, voice-check blocks, failed sends, opt-outs and Hgfdd toggles.
 
@@ -95,6 +97,14 @@ Events to read in `decisions.log`: `prospect-auto`, `prospect-truth`, `prospect-
    - **Registry:** `~/.claude/personal/linkedin-threads.md`, with a section per person: their name, profile URL, the last inbound message, the draft, status and a timestamped log line.
    - **Pacing:** at most ~20 LinkedIn sends a day. Never open more than ~30 conversations an hour, and don't scroll the whole inbox each tick; unread only.
    - **Overlap with `\LinkedInBridge\Pass`** (which emails some DM senders from ariel@agor.me): before drafting, grep `~/.claude/projects/linkedin-dm-bridge/data/state` for the person's name. If the bridge already emailed them, mention that in the SMS, so Ariel doesn't double-reply.
+13. **LinkedIn business tablet slot (merged from the keepclose-business session, 2026-12-02).** Separate from step 12: this is Ariel's business LinkedIn on the Galaxy Tab over adb, not Chrome. `\KeepClose\LinkedInTick` (tablet-broker, every 10 min) already runs the capped connects and inbox read on its own; the slot adds the judgment work (DM replies, comment replies, quality checks). It fires from its own CronCreate `34 9-23/2 * * *` with the prompt `/imessage linkedin-slot` (check it with CronList on startup and every overnight tick, create it if missing; cron jobs expire after 7 days). When a tick sees `linkedin-slot` in its args, run this instead of the texting tick, then re-arm the Monitor as usual:
+   - Live state and history: `~/.claude/projects/keepclose-business/HANDOFF.md` and `~/.claude/personal/business-autopilot/` (rules in `ariel-business.md`, ledgers `connect/sent.jsonl`, `replies/sent.jsonl`, `replies/comments.jsonl`). Read the newest HANDOFF entry first.
+   - The slot (Ariel authorized LIVE connects 2026-11-05): check `tablet-lease.json` is not held live by dating and `tick.lock` is absent. From `~/.claude/projects/keepclose-business`: if `~/.claude/personal/business-autopilot/connect/LIVE-OK` exists run `$env:BUSINESS_CONNECT_LIVE='1'; npm run business:connect-live` (inbox read plus up to 5 requests without notes; caps 15/day, 100/week). If LIVE-OK is missing run `npm run business:read` only. Verify lease released:"finished" and tick.lock gone; count new rows in connect/sent.jsonl and check they match the run's log; read any planned inbox draft, handoff or new connect/vip-queue.jsonl row and judge quality.
+   - Answer any new inbound DM yourself with `probe/li-reply.mts` (a new name key, since names already in replies/sent.jsonl are refused).
+   - COMMENTS (Ariel 2026-11-08, standing authority): in the same LinkedIn hour, before :47, check Notifications for new comments on Ariel's own posts and reply to each one once, following `business-autopilot/ariel-business.md` section 6 (enabling, thoughtful, polite, hold a sound point in a debate so everyone learns something; ariel-email-voice voice-card.md; each draft must pass `node ~/.claude/skills/humanizer/lib/cli.mjs lint <file> --property agor.me`; ledger replies/comments.jsonl; hold list goes to Ariel). Reader/sender: `probe/li-comments.mts`.
+   - Any "not confirmed" stop or LinkedIn limit notice: stop sending (delete LIVE-OK) and tell Ariel. Tablet unreachable: skip the slot, log it, and let `\KeepClose\TabletWatchdog` reconnect it.
+   - Log one line to `whatsapp-threads.md` and append a dated entry to the keepclose-business HANDOFF.md. Report to Ariel only if an inbox reply, comment reply or handoff went out or was planned, a VIP was queued, a limit or stop hit, or something broke.
+   - Invariants: lease plus tick.lock before any tablet use; :55-:59 refused; never reply twice to one comment or thread message; Samsung keyboard (HoneyBoard) restored; portrait pinned in software.
 
 ## 4. What Ariel can say here (do it, then confirm in one line)
 
@@ -123,7 +133,7 @@ Events to read in `decisions.log`: `prospect-auto`, `prospect-truth`, `prospect-
   - The watchdog's daytime stale limit is 45 min to match. No 180s ScheduleWakeup by day anymore.
   - From 11pm, don't re-arm the Monitor after it expires; the overnight cron takes over. The 8am cron tick re-arms it.
 - **Overnight (12am–8am PT):** exactly 3 wakes, at ~12am, ~4am and ~8am, on a recurring CronCreate: `7 0,4,8 * * *`, prompt `/imessage`.
-  - On startup, and on every tick from 11pm on, check with CronList that the cron exists, and create it if it's missing. Cron jobs are session-only and expire after 7 days.
+  - On startup, and on every tick from 11pm on, check with CronList that this cron AND the step 13 LinkedIn slot cron (`34 9-23/2 * * *`, `/imessage linkedin-slot`) exist, and create whichever is missing. Cron jobs are session-only and expire after 7 days.
   - From 11pm to midnight, a tick schedules its wakeup only if the wakeup lands before midnight. Otherwise the cron takes over.
   - The 12am and 4am cron ticks don't call ScheduleWakeup. The 8am tick resumes daytime pacing.
   - Overnight ticks only alert on problems, not stale drafts.
