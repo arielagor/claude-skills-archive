@@ -15,6 +15,8 @@ Companion files (read the one a stage names):
 
 Working folders: the release root is `C:\Users\ariel\iCloudDrive\<ARTIST>\<Album>_release\` with `artwork/ audio_wav/ audio_mp3/ metadata/ spotify_canvas/`. The run log goes in `C:\Users\ariel\Music\suno\<date>-<slug>\run.md`. The socials repo is `C:\Users\ariel\.claude\projects\b1tr0t-social`.
 
+**Run it start to finish in one go (Ariel, 2026-12-03).** A run of this skill ends with the album submitted for release **"as soon as possible"** (never a future date unless Ariel names one), and every stage that waits on nothing done in the same session: build the single and the album together, start the Canvas loops, the Duet film handoff (stage 11) and the YouTube long-form video while Amuse reviews, and arm the live-check commitments. Do not park stages behind a "single first" plan or ask again for a yes Ariel already gave. Ariel lets Claude click Delete on Amuse releases when a release must be rebuilt (2026-12-03). Be fast and token-efficient: parallel subagents for independent builds, reuse earlier scripts, no repeated screenshots.
+
 Standing rules:
 - No em dashes in anything public.
 - Never print keys.
