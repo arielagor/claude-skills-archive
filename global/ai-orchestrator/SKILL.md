@@ -307,16 +307,16 @@ curl -s -X POST https://api.openai.com/v1/chat/completions \
 
 Parse response: `.choices[0].message.content`
 
-#### Image Generation (GPT-Image-1.5)
+#### Image Generation (gpt-image-2.6-sunburst)
 
-**IMPORTANT**: DALL-E 3 is deprecated. Use `gpt-image-1.5` (best) or `gpt-image-1`.
+**IMPORTANT**: Use `gpt-image-2.6-sunburst` for every OpenAI image (Ariel 2026-12-04). It bills the same $30/M output tokens as `gpt-image-2` but uses ~4x fewer tokens per image. DALL-E 3 and `gpt-image-1.x` are not on the key (`/v1/models`, 2026-12-04).
 
 ```bash
 curl -s -X POST https://api.openai.com/v1/images/generations \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $OPENAI_API_KEY" \
   -d '{
-    "model": "gpt-image-1.5",
+    "model": "gpt-image-2.6-sunburst",
     "prompt": "YOUR_IMAGE_PROMPT",
     "n": 1,
     "size": "1024x1024",
@@ -326,8 +326,8 @@ curl -s -X POST https://api.openai.com/v1/images/generations \
 
 Parse response: `.data[0].b64_json` — decode base64 and save to file.
 
-**Sizes**: `1024x1024`, `1024x1792` (portrait), `1792x1024` (landscape)
-**Cost**: $0.08–0.19/image depending on size and quality
+**Sizes**: `1024x1024`, `1024x1536` (portrait), `1536x1024` (landscape), `2048x2048`
+**Cost**: $30 per million output tokens; about $0.11 for a 2048x2048 high image (3,568 tokens), less at smaller sizes or lower quality
 
 ---
 

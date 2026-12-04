@@ -93,7 +93,7 @@ them are free at the margin: see the routing table for which ones spend real dol
      --style canvas/assets/style.card.md --ref canvas/assets/env-diner.png \
      --out canvas/scenes/03-diner.key.png
    ```
-   Defaults to `gemini-nano-banana-2.1` (about $0.067). Pass `--model gpt-image-2` when the frame
+   Defaults to `gemini-nano-banana-2.1` (about $0.067). Pass `--model openai` (`gpt-image-2.6-sunburst`) when the frame
    carries text you need to read in order to approve it. Building shot N+1's keyframe with shot N's
    as a `--ref` is how the palette and set stay put; it is also how you get a matched pair for step 4.
 2. **Contact sheet before spend.** Tile the stills with labels into `SHEET-keys.png` and Read it.
@@ -202,7 +202,7 @@ keys in `~/.claude/settings.json` already reach every engine below. Nothing new 
 
 | TopView Canvas uses | We already have | On which key | Verified |
 |---|---|---|---|
-| GPT-Image-2 for storyboard frames | `gpt-image-2` (also `gpt-image-1.5`, `chatgpt-image-latest`) | `OPENAI_API_KEY` | models list |
+| OpenAI image for storyboard frames | `gpt-image-2.6-sunburst` (default since 2026-12-04: same token price as `gpt-image-2`, ~4x fewer output tokens per image; also `gpt-image-2.6-flare`, `gpt-image-2`) | `OPENAI_API_KEY` | models list |
 | Seedance for motion | HeyGen `cinematic_avatar` | `HEYGEN_API_KEY` | in production |
 | first frame + last frame i2v | **`veo-3.1-*-generate-preview`** | `GEMINI_API_KEY` | **generated a clip, confirmed below** |
 | (none) | `sora-2`, `sora-2-pro` | `OPENAI_API_KEY` | models list, untried |
@@ -246,7 +246,7 @@ Reference-only vendored copy of the official client, with its local guard:
 
 | Script | Does | Costs |
 |---|---|---|
-| `scripts/keyframe.mjs` | G3 stills. `--model gemini` (default) or `gpt-image-2`, `--ref`, `--style` | ~$0.067/img |
+| `scripts/keyframe.mjs` | G3 stills. `--model gemini` (default) or `openai` (gpt-image-2.6-sunburst), `--ref`, `--style` | ~$0.067/img |
 | `scripts/sheet.py` | labelled contact sheet for the G3 and G4 reviews | free |
 | `scripts/animate.mjs` | G3 to G4 via Veo 3.1 with `--first` / `--last`; `--op` resumes a job | $0.05-0.60/s |
 
