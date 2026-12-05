@@ -107,13 +107,15 @@ Based on the routing decision, execute using the appropriate method below.
 **Auth**: `x-goog-api-key` header or `?key=` query param
 **Env var**: `GOOGLE_AI_API_KEY`
 **Get key**: https://aistudio.google.com/apikey
-**Models**: `gemini-3.6-flash` (balanced text, GA default), `gemini-3.5-flash-lite` (fastest/cheapest, high-throughput), `gemini-4-neon` (best quality, replaced Argon 2026-11-18; expect ~11-16s per call, use thinkingLevel low for latency and high only for judging; $3/$15 per 1M in/out flat, Batch $1.50/$7.50; 65K output cap; tool calls need a thoughtSignature round-trip; `gemini-3.1-pro-preview` is the fallback). Native image generation uses an image model — `gemini-nano-banana-2.1` (see below), not a text model.
+<!-- assumption-ok: Gemini text catalog; balanced and lite text have no registry role yet (proposed in the Wave 2 PR) until 2027-03-04 -->
+**Models**: `gemini-3.6-flash` (balanced text, GA default), `gemini-3.5-flash-lite` (fastest/cheapest, high-throughput), `gemini-4-neon` (best quality, replaced Argon 2026-11-18; expect ~11-16s per call, use thinkingLevel low for latency and high only for judging; $3/$15 per 1M in/out flat, Batch $1.50/$7.50; 65K output cap; tool calls need a thoughtSignature round-trip; `gemini-3.1-pro-preview` is the fallback). Native image generation uses an image model — the registry role `image.fast` (see below), not a text model.
 
 #### Text Generation
 
 ```bash
+MODEL=gemini-3.6-flash   # assumption-ok: balanced Gemini text has no registry role yet until 2027-03-04
 curl -s -X POST \
-  "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent?key=$GOOGLE_AI_API_KEY" \
+  "https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=$GOOGLE_AI_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "contents": [{"parts": [{"text": "YOUR_PROMPT_HERE"}]}]
@@ -125,8 +127,9 @@ Parse response: `.candidates[0].content.parts[0].text`
 #### Native Image Generation (Gemini generates images directly)
 
 ```bash
+MODEL=$(node ~/.claude/registry/cli.mjs get image.fast)   # registry role image.fast
 curl -s -X POST \
-  "https://generativelanguage.googleapis.com/v1beta/models/gemini-nano-banana-2.1:generateContent?key=$GOOGLE_AI_API_KEY" \
+  "https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=$GOOGLE_AI_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "contents": [{"parts": [{"text": "Generate an image: YOUR_IMAGE_PROMPT"}]}],
@@ -162,8 +165,9 @@ To send an image for analysis, include it as base64 in the request:
 ```bash
 IMAGE_B64=$(base64 -w0 input.png)  # Linux
 # IMAGE_B64=$(base64 -i input.png)  # macOS
+MODEL=gemini-3.6-flash   # assumption-ok: balanced Gemini text has no registry role yet until 2027-03-04
 curl -s -X POST \
-  "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent?key=$GOOGLE_AI_API_KEY" \
+  "https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=$GOOGLE_AI_API_KEY" \
   -H "Content-Type: application/json" \
   -d "{
     \"contents\": [{\"parts\": [
@@ -307,16 +311,17 @@ curl -s -X POST https://api.openai.com/v1/chat/completions \
 
 Parse response: `.choices[0].message.content`
 
-#### Image Generation (gpt-image-2.6-sunburst)
+#### Image Generation (registry role `image.default`)
 
-**IMPORTANT**: Use `gpt-image-2.6-sunburst` for every OpenAI image (Ariel 2026-12-04). It bills the same $30/M output tokens as `gpt-image-2` but uses ~4x fewer tokens per image. DALL-E 3 and `gpt-image-1.x` are not on the key (`/v1/models`, 2026-12-04).
+**IMPORTANT**: Use the registry role `image.default` for every OpenAI image, `image.edit` for edits (Ariel 2026-12-04: the sunburst model; see registry, never type the id). It bills the same $30/M output tokens as the older gpt-image 2 model but uses ~4x fewer tokens per image; that model is discouraged and runs only if Ariel asks. DALL-E 3 and the gpt-image 1 models are not on the key (`/v1/models`, 2026-12-04).
 
 ```bash
+MODEL=$(node ~/.claude/registry/cli.mjs get image.default)   # registry role image.default
 curl -s -X POST https://api.openai.com/v1/images/generations \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $OPENAI_API_KEY" \
   -d '{
-    "model": "gpt-image-2.6-sunburst",
+    "model": "'"$MODEL"'",
     "prompt": "YOUR_IMAGE_PROMPT",
     "n": 1,
     "size": "1024x1024",

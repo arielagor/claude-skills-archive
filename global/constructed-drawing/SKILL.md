@@ -28,7 +28,7 @@ on whatever is being drawn, frame by frame, with no per-scene authoring:
 - `engine-byrne/tools.js`: probe/track/classify (`handTrack`), `handBegin`, sprites, `compassHand`, `ruler`, `pinprick`, `drawHand`.
 - `engine-byrne/player.js`: `handBegin(t)` before the world draw, `HAND.cur=null` after, `drawHand(t)` last.
 - `engine-byrne/hands/`: `pen.png`+`pen-mask.png`, `marker.png`+`marker-mask.png`, `compass.png` (handle cut out), `hands.json` (anchors, compass `stem`, `hingeR`), `src/` Gemini originals.
-- `tools/gen-hand.mjs` (Gemini `gemini-nano-banana-2.1`, Ariel's reference engravings inline as style input), `tools/prep-hands.py` (sprite prep), `tools/build.mjs` (inlines sprites as `HAND_SPR`), `tools/record.mjs` (awaits `window.HAND_READY`).
+- `tools/gen-hand.mjs` (Gemini image, the registry role `image.fast`, Ariel's reference engravings inline as style input), `tools/prep-hands.py` (sprite prep), `tools/build.mjs` (inlines sprites as `HAND_SPR`), `tools/record.mjs` (awaits `window.HAND_READY`).
 - Ariel's reference images: `C:\Users\ariel\.claude\uploads\3a1b8a51-0885-4018-a599-a6f806eab901\` (engraved hands, compass pinched by its head, starched cuff; yellow school ruler he liked).
 
 ## Using it for a new video (any genre)

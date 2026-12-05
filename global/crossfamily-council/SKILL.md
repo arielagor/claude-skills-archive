@@ -30,8 +30,8 @@ the design and forced the project to walk back its own overclaims before shippin
   Max plan ($0); `ANTHROPIC_API_KEY` is stripped from the child so it never routes to the paid API.
 - **Gemini** needs `GEMINI_API_KEY` (REST generateContent, Gemini-3 thinkingLevel high).
 - **OpenAI** needs `OPENAI_API_KEY` (REST /v1/responses, reasoning effort high).
-- **xAI/Grok** needs `XAI_API_KEY` (REST /v1/responses at api.x.ai — OpenAI-compatible, `grok-4.5` reasoning effort high).
-- Newest SOTA per family by default (`opus`, `gemini-4-neon` (one-time fallback to `gemini-3.1-pro-preview` on 404; override with `TELOS_GEMINI_MODEL`), `gpt-6.2-sol`, `grok-4.5`);
+- **xAI/Grok** needs `XAI_API_KEY` (REST /v1/responses at api.x.ai — OpenAI-compatible, the registry role `juror.xai`, reasoning effort high).
+- Newest SOTA per family by default (`opus`, the registry role `juror.gemini` (one-time fallback to `gemini-3.1-pro-preview` on 404; override with `TELOS_GEMINI_MODEL`), `gpt-6.2-sol`, `juror.xai`; see registry); <!-- assumption-ok: the OpenAI seat and the Gemini fallback have no matching registry role yet (proposed in the Wave 2 PR) until 2027-03-04 -->
   override with `TELOS_CLAUDE_MODEL` / `TELOS_GEMINI_MODEL` / `TELOS_OPENAI_MODEL` / `TELOS_XAI_MODEL`. It degrades
   gracefully: with one family available it is a single reasoner; with four it is a real panel.
   **Claude is the `opus` ALIAS, not a pinned id** - Claude Code resolves it to the newest Opus at

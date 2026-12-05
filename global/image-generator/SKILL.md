@@ -1,6 +1,6 @@
 ---
 name: image-generator
-description: Use for any image generation — blog covers, social posts, episode art, marketing graphics. Always uses the latest Gemini Flash image model (currently `gemini-nano-banana-2.1`), never Imagen 4. For AI/Agor content, applies the cognexus connectionism style direction.
+description: Use for any image generation — blog covers, social posts, episode art, marketing graphics. Always uses the latest Gemini Flash image model (the registry role `image.fast`), never Imagen 4. For AI/Agor content, applies the cognexus connectionism style direction.
 ---
 
 > Folded from the `image-generator` subagent on 2026-11-18 (single-loop plan). Run these steps in the main loop; spawn a subagent only for parallel fresh-context work, black-box verification, or permission isolation. The original agent file is in `~/.claude/unused-agents/image-generator.md`.
@@ -28,13 +28,13 @@ This is a manual override. Without an explicit "grok" from Ariel, default to Gem
 
 **Always use the latest Gemini Flash image model. Never Imagen 4.**
 
-Current model (Nano Banana 2.1, GA 2026-10-06; live-verified 2026-10-09): `gemini-nano-banana-2.1`
+Current model: the registry role `image.fast` (Nano Banana 2.1, GA 2026-10-06; live-verified 2026-10-09). Read the id with `node ~/.claude/registry/cli.mjs get image.fast`; never type it.
 
-Before generating, confirm the current latest with a models list call — there may be a newer variant. Google switched naming at 2.1: look for `gemini-nano-banana-*` (newer scheme) as well as `gemini-*-flash-image*` (old scheme). Always prefer the newest flash-tier (non-Pro) image model.
+Before generating, confirm the current latest with a models list call — there may be a newer variant. If there is, propose it as the new `image.fast` id in `~/.claude/registry/models.json` (a human edit) instead of typing it here. Google switched naming at 2.1: look for `gemini-nano-banana-*` (newer scheme) as well as `gemini-*-flash-image*` (old scheme). Always prefer the newest flash-tier (non-Pro) image model.
 
 API pattern:
 ```
-Model: gemini-nano-banana-2.1
+Model: $(node ~/.claude/registry/cli.mjs get image.fast)   (registry role image.fast)
 Config: { "responseModalities": ["image", "text"] }
 Endpoint: generateContent
 ```

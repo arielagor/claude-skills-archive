@@ -93,7 +93,7 @@ them are free at the margin: see the routing table for which ones spend real dol
      --style canvas/assets/style.card.md --ref canvas/assets/env-diner.png \
      --out canvas/scenes/03-diner.key.png
    ```
-   Defaults to `gemini-nano-banana-2.1` (about $0.067). Pass `--model openai` (`gpt-image-2.6-sunburst`) when the frame
+   Defaults to the registry role `image.fast` (about $0.067). Pass `--model openai` (role `image.default`) when the frame
    carries text you need to read in order to approve it. Building shot N+1's keyframe with shot N's
    as a `--ref` is how the palette and set stay put; it is also how you get a matched pair for step 4.
 2. **Contact sheet before spend.** Tile the stills with labels into `SHEET-keys.png` and Read it.
@@ -115,7 +115,7 @@ on.** Veo is metered in real dollars against `GEMINI_API_KEY`, so it is a delibe
 |---|---|---|---|
 | A character to SPEAK exact words | Avatar IV / V | 1 credit | keyframe informs the look; VO drives the mouth |
 | Ordinary cinematic motion, identity from an avatar | HeyGen Seedance `cinematic_avatar` | 1 credit | keyframe passed in `references` (<=9) + "preserve composition and colors" |
-| **To start AND end on exact approved frames** | **Veo 3.1** | **$0.10/s at fast 720p** | **`--first` and `--last`, literal** |
+| **To start AND end on exact approved frames** | **Veo 3.1** | **$0.05/s at lite 720p** (lite is the default; Veo 3 Fast is discouraged, only when Ariel asks) | **`--first` and `--last`, literal** |
 | A hard continuity seam between two shots | Veo 3.1 | as above | shot N's last still is shot N+1's `--first` |
 
 **Default to HeyGen.** Reach for Veo when a specific seam or a specific composition is worth paying
@@ -126,7 +126,7 @@ inherit our avatar identity system.
 ```bash
 node scripts/animate.mjs "slow push-in, the lamp flickers once, nothing else moves" \
   --first canvas/scenes/03-diner.key.png --last canvas/scenes/04-cup.key.png \
-  --out canvas/scenes/03-diner.mp4 --model fast --duration 8
+  --out canvas/scenes/03-diner.mp4 --duration 8
 ```
 `--duration 8` is not a preference. `--last` is rejected at 4s and 6s.
 
@@ -202,11 +202,11 @@ keys in `~/.claude/settings.json` already reach every engine below. Nothing new 
 
 | TopView Canvas uses | We already have | On which key | Verified |
 |---|---|---|---|
-| OpenAI image for storyboard frames | `gpt-image-2.6-sunburst` (default since 2026-12-04: same token price as `gpt-image-2`, ~4x fewer output tokens per image; also `gpt-image-2.6-flare`, `gpt-image-2`) | `OPENAI_API_KEY` | models list |
+| OpenAI image for storyboard frames | registry role `image.default` (the sunburst model since 2026-12-04: same token price as the model it replaced, ~4x fewer output tokens per image; `image.alt` is the flare model; see registry) | `OPENAI_API_KEY` | models list |
 | Seedance for motion | HeyGen `cinematic_avatar` | `HEYGEN_API_KEY` | in production |
 | first frame + last frame i2v | **`veo-3.1-*-generate-preview`** | `GEMINI_API_KEY` | **generated a clip, confirmed below** |
-| (none) | `sora-2`, `sora-2-pro` | `OPENAI_API_KEY` | models list, untried |
-| music | `lyria-3-clip-preview`, `lyria-3-pro-preview` | `GEMINI_API_KEY` | models list + docs |
+| (none) | Sora (registry role `video.alt`, plus its pro variant) | `OPENAI_API_KEY` | models list, untried |
+| music | Lyria (registry role `music.default`; the clip and pro previews are priced in the registry) | `GEMINI_API_KEY` | models list + docs |
 
 ### The Veo 3.1 result, in full
 
@@ -246,7 +246,7 @@ Reference-only vendored copy of the official client, with its local guard:
 
 | Script | Does | Costs |
 |---|---|---|
-| `scripts/keyframe.mjs` | G3 stills. `--model gemini` (default) or `openai` (gpt-image-2.6-sunburst), `--ref`, `--style` | ~$0.067/img |
+| `scripts/keyframe.mjs` | G3 stills. `--model gemini` (default, role `image.fast`) or `openai` (role `image.default`), `--ref`, `--style` | ~$0.067/img |
 | `scripts/sheet.py` | labelled contact sheet for the G3 and G4 reviews | free |
 | `scripts/animate.mjs` | G3 to G4 via Veo 3.1 with `--first` / `--last`; `--op` resumes a job | $0.05-0.60/s |
 

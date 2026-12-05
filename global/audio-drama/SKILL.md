@@ -173,6 +173,7 @@ Consequences worth internalising:
 
 ## Score and foley
 
+<!-- assumption-ok: Lyria 3 Pro preview is priced in the registry but has no role yet (proposed in the Wave 2 PR) until 2027-03-04 -->
 **Score: Google Lyria 3** (`lyria-3-pro-preview`) via the Gemini Interactions API. Query
 `v1beta/models` first rather than assuming which model is current. Prompt for underscore by
 stating what must NOT happen ("no build, no climax, no resolution, no percussion"), or it writes

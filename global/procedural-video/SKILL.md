@@ -95,7 +95,7 @@ Copies engine/tools/analysis/scripts + templates, writes `project.json`, runs `n
 
 - **Song given:** nothing to do. Lyrics as plain lines; `[Chorus]` tags and `(x2)` are handled.
 - **Lyrics → song:** `node scripts/gen_song.mjs --lyrics assets/lyrics.txt --prompt "<genre, mood, instruments, vocal>" --out assets/song.mp3`
-  (`lyria-3-pro-preview`, GEMINI_API_KEY, ~$0.08; `--dry-run` shows the prompt). Lyria returns the lyrics **as sung**
+  (`lyria-3-pro-preview`, GEMINI_API_KEY, ~$0.08; `--dry-run` shows the prompt). Lyria returns the lyrics **as sung** <!-- assumption-ok: Lyria 3 Pro preview has no registry role yet until 2027-03-04 -->
   (its own sections, repeats and ad-libs) next to the audio: gen_song saves them as `assets/lyrics_sung.txt`. **Set
   project.json `"text"` to `lyrics_sung.txt`, not the lyrics you sent**, and `"audio"` to the mp3. `--duration` is a hint
   Lyria may ignore (asked 1:20, got 2:42): render the range you need with `--from/--to`.
