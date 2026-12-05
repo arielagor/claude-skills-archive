@@ -32,9 +32,9 @@ Current model: the registry role `image.fast` (Nano Banana 2.1, GA 2026-10-06; l
 
 Before generating, confirm the current latest with a models list call — there may be a newer variant. If there is, propose it as the new `image.fast` id in `~/.claude/registry/models.json` (a human edit) instead of typing it here. Google switched naming at 2.1: look for `gemini-nano-banana-*` (newer scheme) as well as `gemini-*-flash-image*` (old scheme). Always prefer the newest flash-tier (non-Pro) image model.
 
-API pattern:
+API pattern. The model is the registry role `image.fast`; get its id with `node ~/.claude/registry/cli.mjs get image.fast` and put that in the request:
 ```
-Model: $(node ~/.claude/registry/cli.mjs get image.fast)   (registry role image.fast)
+Model: <the image.fast id>
 Config: { "responseModalities": ["image", "text"] }
 Endpoint: generateContent
 ```

@@ -206,7 +206,7 @@ keys in `~/.claude/settings.json` already reach every engine below. Nothing new 
 | Seedance for motion | HeyGen `cinematic_avatar` | `HEYGEN_API_KEY` | in production |
 | first frame + last frame i2v | **`veo-3.1-*-generate-preview`** | `GEMINI_API_KEY` | **generated a clip, confirmed below** |
 | (none) | Sora (registry role `video.alt`, plus its pro variant) | `OPENAI_API_KEY` | models list, untried |
-| music | Lyria (registry role `music.default`; the clip and pro previews are priced in the registry) | `GEMINI_API_KEY` | models list + docs |
+| music | `lyria-3-clip-preview`, `lyria-3-pro-preview` <!-- assumption-ok: Lyria clip and pro previews are priced in the registry but have no role yet until 2027-03-04 --> | `GEMINI_API_KEY` | models list + docs |
 
 ### The Veo 3.1 result, in full
 
