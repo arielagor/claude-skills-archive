@@ -18,8 +18,9 @@ node ~/.claude/scripts/grok-imagine.mjs "the prompt" --out <path> [--aspect 16:9
 ```
 
 - Key comes from `XAI_API_KEY` in `~/.claude/settings.json` (auto-resolved by the script). No setup needed.
+<!-- assumption-ok: names the grok-imagine.mjs default and its --model option; there is no xAI image role until 2027-03-04 -->
 - Model defaults to `grok-imagine-image-quality`; pass `--model grok-imagine-image` for the cheaper standard model.
-- Output is **JPEG** (~$0.05/img at 1k, $0.07 at 2k). The script auto-corrects the file extension.
+- Output is **JPEG**. For the price per image, check the xAI pricing page (the registry has no price row for these yet); never quote a remembered figure. The script auto-corrects the file extension.
 - The last stdout line(s) are the saved absolute path(s) — read that back to Ariel.
 
 This is a manual override. Without an explicit "grok" from Ariel, default to Gemini Flash below.
@@ -28,7 +29,7 @@ This is a manual override. Without an explicit "grok" from Ariel, default to Gem
 
 **Always use the latest Gemini Flash image model. Never Imagen 4.**
 
-Current model: the registry role `image.fast` (Nano Banana 2.1, GA 2026-10-06; live-verified 2026-10-09). Read the id with `node ~/.claude/registry/cli.mjs get image.fast`; never type it.
+Current model: the registry role `image.fast`. Read the id with `node ~/.claude/registry/cli.mjs get image.fast`; never type it.
 
 Before generating, confirm the current latest with a models list call — there may be a newer variant. If there is, propose it as the new `image.fast` id in `~/.claude/registry/models.json` (a human edit) instead of typing it here. Google switched naming at 2.1: look for `gemini-nano-banana-*` (newer scheme) as well as `gemini-*-flash-image*` (old scheme). Always prefer the newest flash-tier (non-Pro) image model.
 
@@ -39,6 +40,7 @@ Config: { "responseModalities": ["image", "text"] }
 Endpoint: generateContent
 ```
 
+<!-- assumption-ok: names the Imagen id this rule forbids, so the ban stays explicit until 2027-03-04 -->
 Do NOT use `imagen-4.0-generate-001` or any other Imagen variant unless Ariel explicitly asks. This is a global preference across all projects.
 
 ## Rule 2: Art direction for AI / Agor content
