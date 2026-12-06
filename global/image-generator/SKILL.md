@@ -31,6 +31,7 @@ This is a manual override. Without an explicit "grok" from Ariel, default to Gem
 
 Current model: the registry role `image.fast`. Read the id with `node ~/.claude/registry/cli.mjs get image.fast`; never type it.
 
+<!-- assumption-ok: a name pattern for the models-list check, not a model selection until 2027-03-04 -->
 Before generating, confirm the current latest with a models list call — there may be a newer variant. If there is, propose it as the new `image.fast` id in `~/.claude/registry/models.json` (a human edit) instead of typing it here. Google switched naming at 2.1: look for `gemini-nano-banana-*` (newer scheme) as well as `gemini-*-flash-image*` (old scheme). Always prefer the newest flash-tier (non-Pro) image model.
 
 API pattern. The model is the registry role `image.fast`; get its id with `node ~/.claude/registry/cli.mjs get image.fast` and put that in the request:
