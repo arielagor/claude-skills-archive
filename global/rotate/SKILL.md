@@ -52,7 +52,11 @@ one doesn't. Before writing, collect:
 - **CronList**: every session cron, with its exact prompt. Also any /loop that is running.
   Session-scoped jobs die with this window, and these lines are the only way they come back.
 - **Background agents/tasks** still running: what each one is doing, and its worktree/branch.
-  They can't be handed over, so the successor has to verify their output from outside.
+  They run inside this claude.exe and can't move to the new window, so this window now stays
+  open until they finish (the closer waits up to 6 h, then writes
+  `~/.claude/state/rotate/<token>-agents.md` with each agent's state, report and uncommitted
+  files). The successor collects their reports with `rotate.mjs agents <token> --wait` and must
+  never relaunch them. Background Bash tasks are not waited for; finish or note them.
 - **The user's constraints, quoted verbatim**, including instructions relayed from peer
   sessions. This is the section compaction mangles most.
 - **Verified facts with their evidence** (ids, hashes, URLs, counts), plus **unverified claims**
@@ -90,11 +94,16 @@ Use `--dry-run` to write the launcher and print the plan without launching anyth
 
 ### 5. Tell the user, then stop
 One line: rotating, the handoff path (and commit), and the new window's name. After that, start
-no new tool work. This window closes itself within seconds of the successor checking in.
+no new tool work. This window closes itself within seconds of the successor checking in, or,
+if background agents are still running, once they finish. While it waits, an agent's completion
+notification may arrive here: do not act on it (no review, merge, commit or reply). The
+successor owns it. Answer in one line that the successor has it, and stop.
 
 ## If you are the successor
 The resume prompt covers this, but in order:
-1. `rotate.mjs arrived <token>` first. Until it runs, the old window stays open.
+1. `rotate.mjs arrived <token>` first. Until it runs, the old window stays open. If it lists
+   running agents, start `rotate.mjs agents <token> --wait` in the background and take their
+   reports from it; never relaunch them.
 2. Read the handoff in full, then the files it points to.
 3. Re-create every job under "Session crons to recreate" with CronCreate, and restart the /loops.
 4. Treat "Unverified claims" as unverified, and check "In flight" items before building on them.

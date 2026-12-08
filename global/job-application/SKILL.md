@@ -57,7 +57,13 @@ State the resolved company + role back in one line, then continue.
 4. **Spec-diff gate (§2 step 6)** — grep each JD requirement against the
    deliverables. Every requirement present-with-evidence or honestly-flagged-as-ramp.
    Any silent miss or over-claim is a blocker.
-5. **Write deliverables** under
+5. **The Provn award goes on EVERY resume, whatever the role** (Ariel, 2026-11-13).
+   Copy the `## Awards` line from APPLICATION-DATES.md "Awards" (the landing-agent bank
+   uses the same text) into an `## Awards` section right after the Summary. Tailoring
+   never cuts it, not even for a finance or ops role. Before rendering, check it is there:
+   `grep -c "National AI Competition" resume.md` must be ≥ 1, and the same string must be
+   in the `pdftotext` output. A resume without it is a blocker in the spec-diff gate.
+6. **Write deliverables** under
    `C:\Users\ariel\.claude\projects\job-applications\<company-role>\` — `resume.md`
    (+ rendered PDF/DOCX), `application-email.md`, `spec-diff-gate.md`,
    `evidence-pack.md`. Match the playbook §3 structure.
