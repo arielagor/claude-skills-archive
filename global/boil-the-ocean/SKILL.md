@@ -26,7 +26,7 @@ hooks:
     - matcher: "Write|Edit|MultiEdit"
       hooks:
         - type: command
-          command: "node \"${CLAUDE_SKILL_DIR}/bin/check-boil.mjs\""
+          command: "node \"$HOME/.claude/skills/boil-the-ocean/bin/check-boil.mjs\""
           statusMessage: "Scanning for half-solve markers..."
 sensitive: false
 ---

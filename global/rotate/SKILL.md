@@ -73,6 +73,24 @@ instead. `rotate.mjs` refuses to run on a handoff that has uncommitted changes, 
 45 minutes old), is under 400 characters, or has no "Start here" section. Fix the cause rather
 than working around the check.
 
+### 3b. Account for every ask (the dropped-request gate)
+`launch` refuses to rotate while any ask Ariel made in this session (a question, a request, or a "yes" to an
+offer) has no disposition. Run the check first, from this session's shell:
+```
+node ~/.claude/skills/rotate/scripts/dropped-guard.mjs check
+```
+For each UNMATCHED line, do it now, or record it:
+- `commitments.mjs add "<what>" --ask <uuid> --waiting "<on what>"`
+- `dropped-guard.mjs mark <uuid> done --evidence "..."`
+- `dropped-guard.mjs mark <uuid> task <slug/id>`
+- `dropped-guard.mjs mark <uuid> dropped-by-ariel "<his words>"`
+- `dropped-guard.mjs mark <uuid> not-an-ask "<why>"` (only for a classifier mistake)
+
+The gate fails open on any error. `ROTATE_GUARD_OK=1` bypasses it; the bypass is logged and the asks
+become one commitment. After 3 refusals in a session the gate gives way the same way. Messages Ariel sends the
+old window after launch are written by the closer to `<token>-late.md`, plus a commitment, for the
+successor. Full detail: `references/dropped-guard.md`.
+
 ### 4. Launch the successor
 ```
 node ~/.claude/skills/rotate/scripts/rotate.mjs launch --handoff "<handoff path>" --name "<this session's name>" --cwd "<working dir>"
@@ -103,7 +121,10 @@ successor owns it. Answer in one line that the successor has it, and stop.
 The resume prompt covers this, but in order:
 1. `rotate.mjs arrived <token>` first. Until it runs, the old window stays open. If it lists
    running agents, start `rotate.mjs agents <token> --wait` in the background and take their
-   reports from it; never relaunch them.
+   reports from it; never relaunch them. If it lists messages Ariel sent the old window after
+   launch, they are yours: answer each one. The closer also records them as a "Late messages"
+   commitment pointing at `<token>-late.md`, which includes any that arrive later; close it when
+   they are all handled.
 2. Read the handoff in full, then the files it points to.
 3. Re-create every job under "Session crons to recreate" with CronCreate, and restart the /loops.
 4. Treat "Unverified claims" as unverified, and check "In flight" items before building on them.
